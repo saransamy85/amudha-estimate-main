@@ -23,6 +23,9 @@
             <form action="{{ route('estimates.store') }}" method="POST">
                 @csrf
 
+                @include('estimates.partials.company-selector')
+
+                <div id="estimateFormBody">
                 <h4>Customer Details</h4>
                 <div class="mb-3">
                     <input type="checkbox" name="re_estimate" value="1" style="height:1.2em;width:1.2em;">&nbsp;&nbsp;<label for="Re-estimate" style="font-size:1.3em;">Re-estimate</label>
@@ -111,6 +114,7 @@
                 <hr>
 
                 <button type="submit" class="btn btn-primary">Generate Estimate</button>
+                </div>
             </form>
 
             <script>

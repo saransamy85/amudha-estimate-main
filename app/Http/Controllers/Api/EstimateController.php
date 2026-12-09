@@ -64,8 +64,13 @@ class EstimateController extends Controller
 
             $netTotal = $taxableAmount + $gstAmount;
 
+            $company = in_array($request->input('company'), ['Amudha Decors', 'Arasuvel Roofings'])
+                ? $request->input('company')
+                : 'Amudha Decors';
+
             $estimate = estimate::create([
-                'estimate_no' => generateEstimateNumber(),
+                'company' => $company,
+                'estimate_no' => generateEstimateNumber($company),
                 'estimate_date' => now(),
                 'customer_name' => $request->customer_name,
                 'customer_address' => $request->customer_address,

@@ -15,6 +15,7 @@ class estimate extends Model
 
     protected $fillable = [
         'lead_id',
+        'company',
         'estimate_no',
         'estimate_date',
         'customer_name',

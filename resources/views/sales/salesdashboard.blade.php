@@ -250,7 +250,14 @@
                                     <i class="bi bi-file-earmark-text"></i>
                                 </div>
                                 <div>
-                                    <div class="fw-bold text-primary">#{{ $estimate->estimate_no }}</div>
+                                    <div class="d-flex align-items-center gap-1 flex-wrap">
+                                        <span class="fw-bold text-primary">#{{ $estimate->estimate_no }}</span>
+                                        @if(($estimate->company ?? 'Amudha Decors') === 'Arasuvel Roofings')
+                                            <span class="badge rounded-pill" style="background: rgba(11,61,117,0.1); color: #0b3d75; font-size: 10px;">Arasuvel</span>
+                                        @else
+                                            <span class="badge rounded-pill" style="background: rgba(122,31,31,0.1); color: #7a1f1f; font-size: 10px;">Amudha</span>
+                                        @endif
+                                    </div>
                                     <small class="text-muted d-flex align-items-center gap-1">
                                         <i class="bi bi-calendar-event"></i>
                                         {{ \Carbon\Carbon::parse($estimate->estimate_date)->format('d M Y') }}

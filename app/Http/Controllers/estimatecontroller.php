@@ -37,9 +37,14 @@ class estimatecontroller extends Controller
 
     public function store(Request $request)
     {
+        $request->validate([
+            'company' => 'required|in:Amudha Decors,Arasuvel Roofings',
+        ]);
+
         // DB::beginTransaction();
 
         try {
+            $company = $request->input('company', 'Amudha Decors');
             $subtotal = 0;
 
             foreach ($request->area as $i => $area) {
@@ -88,7 +93,8 @@ class estimatecontroller extends Controller
 
             $estimate = Estimate::create([
                 'lead_id' => $request->lead_id,
-                'estimate_no' => generateEstimateNumber(),
+                'company' => $company,
+                'estimate_no' => generateEstimateNumber($company),
                 'estimate_date' => now(),
                 'customer_name' => $finalName,
                 'customer_address' => $request->address_line1 . ', ' . $request->address_line2,
@@ -244,7 +250,7 @@ class estimatecontroller extends Controller
                 // =====================================================
                 // UPDATE ESTIMATE
                 // =====================================================
-                $estimate->update([
+                $updateData = [
                     'customer_name' => $request->customer_name,
                     'customer_address' => $customerAddress,
                     'mobile' => $request->mobile,
@@ -255,7 +261,13 @@ class estimatecontroller extends Controller
                     'gst_amount' => $gstAmount,
                     'transport_charges' => $transportCharges,
                     'net_total' => $netTotal,
-                ]);
+                ];
+
+                if ($request->filled('company') && in_array($request->company, ['Amudha Decors', 'Arasuvel Roofings'])) {
+                    $updateData['company'] = $request->company;
+                }
+
+                $estimate->update($updateData);
 
                 // =====================================================
                 // UPDATE ADDITIONAL NOTES (IF PROVIDED)

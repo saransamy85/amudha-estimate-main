@@ -64,6 +64,15 @@ if(Auth::check() && Auth::user()->Role == 'Sales'){
         @csrf
         @method('PUT')
 
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                @include('estimates.partials.company-selector', [
+                    'initialCompany' => $estimate->company ?? 'Amudha Decors',
+                    'isEditMode' => true,
+                ])
+            </div>
+        </div>
+
         {{-- CUSTOMER DETAILS --}}
         <div class="card shadow-sm mb-3">
             <div class="card-header bg-light">

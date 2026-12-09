@@ -1,3 +1,9 @@
+@php
+    $isArasuvel = ($estimate->company ?? 'Amudha Decors') === 'Arasuvel Roofings';
+    $headerPath = $isArasuvel ? public_path('images/arasuvel_header.jpg') : public_path('images/header_2.jpg');
+    $companyUpper = $isArasuvel ? 'ARASUVEL ROOFINGS' : 'AMUDHA DECORS';
+    $companyGstin = $isArasuvel ? '33AJAPJ6193N1ZX' : '33AANPS2720G1ZS';
+@endphp
 <!DOCTYPE html>
 <html>
 <head>
@@ -56,7 +62,7 @@
     <table class="no-border">
         <tr>
             <td width="100%">
-                <img src="{{public_path('images/header_2.jpg') }}" width="100%">
+                <img src="{{ $headerPath }}" width="100%">
             </td>
         </tr>
     </table>
@@ -74,7 +80,7 @@
             <td width="40%">
                 <b>EST NO:</b> {{ $estimate->estimate_no }}<br>
                 <b>DATE:</b> {{ $estimate->estimate_date }}<br>
-                <b>GSTIN:</b> 33AANPS2720G1ZS
+                <b>GSTIN:</b> {{ $companyGstin }}
             </td>
         </tr>
     </table>
@@ -163,7 +169,7 @@
     <table class="no-border">
         <tr>
             <td>
-                FOR AMUDHA DECORS<br>
+                FOR {{ $companyUpper }}<br>
                 <h5>{{$estimate->estimatedby}}</h5>
                 <b>AUTHORISED SIGNATORY</b>
             </td>
@@ -179,10 +185,10 @@
             <td><b>RTGS DETAILS</b></td>
         </tr>
         <tr>
-            <td>NAME: AMUDHA DECORS</td>
+            <td>NAME: {{ $isArasuvel ? 'ARASUVEL ROOFINGS' : 'AMUDHA DECORS' }}</td>
         </tr>
         <tr>
-            <td>A/C NO: 610 930 7000 1293</td>
+            <td>A/C NO: {{ $isArasuvel ? '610 930 7000 2821' : '610 930 7000 1293' }}</td>
         </tr>
         <tr>
             <td>BANK: CANARA BANK</td>

@@ -50,7 +50,13 @@
                     @forelse($estimates as $key => $estimate)
                         <tr>
                             <td class="text-center">{{ $key + 1 }}</td>
-                            <td>{{ $estimate->estimate_no }}</td>
+                            <td>
+                                {{ $estimate->estimate_no }}
+                                <br>
+                                <small class="badge {{ ($estimate->company ?? 'Amudha Decors') === 'Arasuvel Roofings' ? 'bg-primary' : 'bg-danger' }}">
+                                    {{ $estimate->company ?? 'Amudha Decors' }}
+                                </small>
+                            </td>
                             <td>{{ \Carbon\Carbon::parse($estimate->estimate_date)->format('d-m-Y') }}</td>
                             <td>{{ $estimate->customer_name }}</td>
                             <td>{{ $estimate->customer_address }}</td>

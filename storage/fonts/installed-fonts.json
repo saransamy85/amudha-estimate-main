@@ -1,0 +1,35 @@
+{
+    "poppins": {
+        "600": "E:\\saravanan\\Projects_2026\\Laravel_2025\\amudha-estimate-main\\storage\\fonts\/poppins_600_b415f2808bfdab2bb032248b374f05e1",
+        "bold": "poppins_bold_ba7c6985948c4ae5117d0f59be5f1e90"
+    },
+    "montserrat": {
+        "500": "E:\\saravanan\\Projects_2026\\Laravel_2025\\amudha-estimate-main\\storage\\fonts\/montserrat_500_7a66cf792435c226f0ee9105e05469b1",
+        "600": "E:\\saravanan\\Projects_2026\\Laravel_2025\\amudha-estimate-main\\storage\\fonts\/montserrat_600_5912659d2333dc6fa8c3588bc3cf80b6",
+        "bold": "montserrat_bold_0b822db9e65ae0083e3ee8bec12085e4"
+    },
+    "open sans": {
+        "normal": "E:\\saravanan\\Projects_2026\\Laravel_2025\\amudha-estimate-main\\storage\\fonts\/open_sans_normal_9e48d8a38eedf18ef8d61c1b68152abb",
+        "600": "E:\\saravanan\\Projects_2026\\Laravel_2025\\amudha-estimate-main\\storage\\fonts\/open_sans_600_8f70e48b82001a8058154b51ed62ab59",
+        "bold": "open_sans_bold_5734ccbd1c76c8bfe6de841de904451f"
+    },
+    "roboto": {
+        "normal": "E:\\saravanan\\Projects_2026\\Laravel_2025\\amudha-estimate-main\\storage\\fonts\/roboto_normal_e74a497bc63fd34e14282fe9066d658e",
+        "500": "E:\\saravanan\\Projects_2026\\Laravel_2025\\amudha-estimate-main\\storage\\fonts\/roboto_500_c26d95e3823c0daf72554093196e52f2",
+        "bold": "roboto_bold_403d1e0981cb2b860b3d8f73bd6fcf86"
+    },
+    "playfair display": {
+        "500": "E:\\saravanan\\Projects_2026\\Laravel_2025\\amudha-estimate-main\\storage\\fonts\/playfair_display_500_74690d1778f8026c7398d6c0d3f2aee4",
+        "600": "E:\\saravanan\\Projects_2026\\Laravel_2025\\amudha-estimate-main\\storage\\fonts\/playfair_display_600_e939ebb0e7e76f2b9d37b9efaa26c1f5",
+        "bold": "playfair_display_bold_9e1032cde0cd49b7ee1b4f48dcc9f107"
+    },
+    "cinzel": {
+        "600": "E:\\saravanan\\Projects_2026\\Laravel_2025\\amudha-estimate-main\\storage\\fonts\/cinzel_600_18f4f293918a3ff41dd3f8e3fd527048",
+        "bold": "cinzel_bold_e9eddb95f70406687288ab34d4d3bec4"
+    },
+    "lato": {
+        "normal": "E:\\saravanan\\Projects_2026\\Laravel_2025\\amudha-estimate-main\\storage\\fonts\/lato_normal_2b35b9a98e96c15576a42557525f3635",
+        "bold": "E:\\saravanan\\Projects_2026\\Laravel_2025\\amudha-estimate-main\\storage\\fonts\/lato_bold_c6938af1ca00cd28b8326eb2b3b7f983",
+        "italic": "lato_italic_03769b382d232a99e865b19813f7650e"
+    }
+}
