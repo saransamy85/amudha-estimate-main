@@ -120,7 +120,7 @@
         </div>
 
         @php
-            $isReceptionActive = request()->routeIs('receptiondashboard', 'receptionmaterialitems', 'receptionsites');
+            $isReceptionActive = request()->routeIs('receptiondashboard', 'receptionmaterialitems', 'receptionsites', 'materialreturn*', 'reception.reports', 'sitetimeline');
         @endphp
 
         {{-- Reception & Logistics Dropdown --}}
@@ -145,6 +145,10 @@
                         <i class="bi bi-speedometer submenu-icon"></i>
                         <span>Reception Dashboard</span>
                     </a>
+                    <a href="{{ route('reception.stock') }}" class="submenu-item {{ request()->routeIs('reception.stock*') ? 'active' : '' }}">
+                        <i class="bi bi-boxes submenu-icon"></i>
+                        <span>Material Stock</span>
+                    </a>
                     <a href="{{ route('receptionmaterialitems') }}" class="submenu-item {{ request()->routeIs('receptionmaterialitems') ? 'active' : '' }}">
                         <i class="bi bi-box-arrow-right submenu-icon"></i>
                         <span>Material Out</span>
@@ -156,6 +160,14 @@
                 </div>
             </div>
         </div>
+
+        {{-- Material Stock (Direct Admin Access) --}}
+        <a href="{{ route('reception.stock') }}" class="menu-item {{ request()->routeIs('reception.stock*') ? 'active' : '' }}" title="Material Stock Inventory">
+            <div class="menu-icon-box text-primary">
+                <i class="bi bi-boxes"></i>
+            </div>
+            <span class="menu-text">Material Stock</span>
+        </a>
 
         {{-- Section 3: Administration --}}
         <div class="sidebar-section-title">Administration</div>

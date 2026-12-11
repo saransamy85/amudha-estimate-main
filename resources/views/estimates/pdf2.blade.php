@@ -1442,7 +1442,8 @@ $estDateFormatted = $estimate->estimate_date
                         <li>Transportation charges are extra.</li>
                         <li>Scaffolding work, if needed, is under client's scope.</li>
                         <li>Civil work, if needed, is under client's scope.</li>
-                        <li>This estimate is valid for 30 days from the date of issue.</li>
+                        <li>This estimate is valid for 15 days from the date of issue.</li>
+                        <li>Any rework or modification in fabrication requested after approval of the drawings shall be charged additionally.</li>
                         @if($estimate->notes && $estimate->notes->count())
                         @foreach($estimate->notes as $note)
                         <li>{{ $note->note }}</li>

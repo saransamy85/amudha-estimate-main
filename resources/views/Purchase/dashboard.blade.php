@@ -64,7 +64,7 @@ else{
     {{-- Section 1: KPI Metric Cards --}}
     <div class="row g-3 mb-4">
         {{-- Total Vendors --}}
-        <div class="col-xl-3 col-lg-6 col-md-6">
+        <div class="col-xl-4 col-lg-4 col-md-6">
             <div class="modern-card card-estimate">
                 <div class="icon-box">
                     <i class="bi bi-building-fill"></i>
@@ -82,7 +82,7 @@ else{
         </div>
 
         {{-- Total Purchase Orders --}}
-        <div class="col-xl-3 col-lg-6 col-md-6">
+        <div class="col-xl-4 col-lg-4 col-md-6">
             <div class="modern-card card-lead">
                 <div class="icon-box">
                     <i class="bi bi-file-earmark-ruled-fill"></i>
@@ -99,108 +99,21 @@ else{
             </div>
         </div>
 
-        {{-- Pending POs --}}
-        <div class="col-xl-3 col-lg-6 col-md-6">
-            <div class="modern-card card-customer">
-                <div class="icon-box">
-                    <i class="bi bi-clock-history"></i>
-                </div>
-                <div class="flex-grow-1">
-                    <div class="d-flex justify-content-between align-items-center mb-1">
-                        <h6 class="text-muted mb-0 fw-semibold">Pending POs</h6>
-                        <span class="modern-badge bg-warning-subtle text-warning border border-warning-subtle">Action Required</span>
-                    </div>
-                    <h2 class="fw-bold mb-1 display-6 counter-val" data-target="{{ $pendingPO }}">{{ $pendingPO }}</h2>
-                    <small class="text-muted">Awaiting management approval</small>
-                </div>
-                <div class="card-accent-bar"></div>
-            </div>
-        </div>
-
-        {{-- Approved POs --}}
-        <div class="col-xl-3 col-lg-6 col-md-6">
+        {{-- Total Procurement Spend --}}
+        <div class="col-xl-4 col-lg-4 col-md-12">
             <div class="modern-card card-converted">
                 <div class="icon-box">
-                    <i class="bi bi-check-circle-fill"></i>
+                    <i class="bi bi-currency-rupee"></i>
                 </div>
                 <div class="flex-grow-1">
                     <div class="d-flex justify-content-between align-items-center mb-1">
-                        <h6 class="text-muted mb-0 fw-semibold">Approved POs</h6>
-                        <span class="modern-badge bg-success-subtle text-success border border-success-subtle">Approved</span>
+                        <h6 class="text-muted mb-0 fw-semibold">Total Procurement Spend</h6>
+                        <span class="modern-badge bg-success-subtle text-success border border-success-subtle">{{ $totalPO }} Orders</span>
                     </div>
-                    <h2 class="fw-bold mb-1 display-6 counter-val" data-target="{{ $approvedPO }}">{{ $approvedPO }}</h2>
-                    <small class="text-muted">Confirmed & active orders</small>
+                    <h2 class="fw-bold mb-1 display-6 text-dark">₹{{ number_format($totalPoValue ?? 0, 2) }}</h2>
+                    <small class="text-muted">Cumulative order value</small>
                 </div>
                 <div class="card-accent-bar"></div>
-            </div>
-        </div>
-    </div>
-
-    {{-- Section 2: Procurement Financial Spend Highlights --}}
-    <div class="row g-3 mb-4">
-        <div class="col-xl-3 col-md-6">
-            <div class="highlight-stat-card bg-white p-3 rounded-4 shadow-sm border border-light">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                    <span class="text-muted small fw-semibold">Total Procurement Spend</span>
-                    <div class="highlight-icon bg-primary-subtle text-primary">
-                        <i class="bi bi-currency-rupee"></i>
-                    </div>
-                </div>
-                <h4 class="fw-bold text-dark mb-1">₹{{ number_format($totalPoValue ?? 0, 2) }}</h4>
-                <div class="d-flex align-items-center gap-1 small text-muted">
-                    <span class="badge bg-primary-subtle text-primary">{{ $totalPO }} Orders</span>
-                    <span>cumulative order value</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-xl-3 col-md-6">
-            <div class="highlight-stat-card bg-white p-3 rounded-4 shadow-sm border border-light">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                    <span class="text-muted small fw-semibold">Approved PO Expenditure</span>
-                    <div class="highlight-icon bg-success-subtle text-success">
-                        <i class="bi bi-cash-stack"></i>
-                    </div>
-                </div>
-                <h4 class="fw-bold text-success mb-1">₹{{ number_format($approvedPoValue ?? 0, 2) }}</h4>
-                <div class="d-flex align-items-center gap-1 small text-muted">
-                    <span class="badge bg-success-subtle text-success">{{ $approvedPO }} Orders</span>
-                    <span>authorized procurement</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-xl-3 col-md-6">
-            <div class="highlight-stat-card bg-white p-3 rounded-4 shadow-sm border border-light">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                    <span class="text-muted small fw-semibold">Pending Authorization</span>
-                    <div class="highlight-icon bg-warning-subtle text-warning">
-                        <i class="bi bi-hourglass-split"></i>
-                    </div>
-                </div>
-                <h4 class="fw-bold text-warning mb-1">₹{{ number_format($pendingPoValue ?? 0, 2) }}</h4>
-                <div class="d-flex align-items-center gap-1 small text-muted">
-                    <span class="badge bg-warning-subtle text-warning">{{ $pendingPO }} Orders</span>
-                    <span>pending spend commitment</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-xl-3 col-md-6">
-            <div class="highlight-stat-card bg-white p-3 rounded-4 shadow-sm border border-light">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                    <span class="text-muted small fw-semibold">PO Approval Rate</span>
-                    <div class="highlight-icon bg-info-subtle text-info">
-                        <i class="bi bi-pie-chart-fill"></i>
-                    </div>
-                </div>
-                <h4 class="fw-bold text-dark mb-1">{{ $poApprovalRate ?? 0 }}%</h4>
-                <div class="d-flex align-items-center gap-1 small text-muted">
-                    <div class="progress flex-grow-1" style="height: 6px;">
-                        <div class="progress-bar bg-info" role="progressbar" style="width: {{ min($poApprovalRate ?? 0, 100) }}%;"></div>
-                    </div>
-                    <span class="fw-semibold text-dark">{{ $approvedPO }}/{{ max($totalPO, 1) }}</span>
-                </div>
             </div>
         </div>
     </div>

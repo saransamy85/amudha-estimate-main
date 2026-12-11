@@ -7,6 +7,7 @@ use App\Models\customers;
 use App\Models\MaterialDispatch;
 use App\Models\MaterialDispatchItem;
 use App\Models\MaterialReturn;
+use App\Models\MaterialStock;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -58,6 +59,16 @@ class dashboardcontroller extends Controller
             ->limit(5)
             ->get();
 
+        // Warehouse Material Stock summary
+        $totalStockItems = MaterialStock::count();
+        $lowStockCount = MaterialStock::where(function ($q) {
+            $q->where('current_stock', '<=', 0)
+                ->orWhere(function ($q2) {
+                    $q2->where('min_stock_level', '>', 0)
+                        ->whereColumn('current_stock', '<=', 'min_stock_level');
+                });
+        })->count();
+
         return view('Reception/dashboard', compact(
             'dispatches',
             'totalCustomers',
@@ -71,7 +82,9 @@ class dashboardcontroller extends Controller
             'todayReturns',
             'totalTransport',
             'recentReturns',
-            'activeSites'
+            'activeSites',
+            'totalStockItems',
+            'lowStockCount'
         ));
     }
 

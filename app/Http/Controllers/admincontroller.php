@@ -9,6 +9,7 @@ use App\Models\leadfeedback;
 use App\Models\LeadActivity;
 use App\Models\leads;
 use App\Models\PurchaseOrder;
+use App\Models\MaterialStock;
 use App\Models\User;
 use App\Models\Attendance;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -149,6 +150,15 @@ class admincontroller extends Controller
             $chartEstimateValues[] = $monthlyEstimatesData->has($m) ? (float)$monthlyEstimatesData[$m]->total_value : 0;
         }
 
+        $totalStockItems = MaterialStock::count();
+        $lowStockCount = MaterialStock::where(function ($q) {
+            $q->where('current_stock', '<=', 0)
+                ->orWhere(function ($q2) {
+                    $q2->where('min_stock_level', '>', 0)
+                        ->whereColumn('current_stock', '<=', 'min_stock_level');
+                });
+        })->count();
+
         return view('admin.dashboard', compact(
             'estimates',
             'escount',
@@ -165,7 +175,9 @@ class admincontroller extends Controller
             'conversionRate',
             'chartMonths',
             'chartEstimateCounts',
-            'chartEstimateValues'
+            'chartEstimateValues',
+            'totalStockItems',
+            'lowStockCount'
         ));
     }
 

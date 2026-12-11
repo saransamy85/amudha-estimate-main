@@ -26,6 +26,13 @@
             <span class="menu-text">Dashboard</span>
         </a>
 
+        <a href="{{ route('reception.stock') }}" class="menu-item {{ request()->routeIs('reception.stock*') ? 'active' : '' }}" title="Material Stock">
+            <div class="menu-icon-box text-info">
+                <i class="bi bi-boxes"></i>
+            </div>
+            <span class="menu-text">Material Stock</span>
+        </a>
+
         <a href="{{ route('materialreturn.history') }}" class="menu-item {{ request()->routeIs('materialreturn.history', 'materialreturn.view') ? 'active' : '' }}" title="Materials-In">
             <div class="menu-icon-box text-success">
                 <i class="bi bi-box-arrow-in-left"></i>

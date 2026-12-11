@@ -24,6 +24,13 @@
             <i class="bi bi-plus-circle"></i>
             <span class="fw-medium">New Estimate</span>
             </a> --}}
+            <a href="{{ route('reception.stock') }}" class="btn btn-light border rounded-3 px-3 py-2 text-dark d-inline-flex align-items-center gap-2 shadow-sm">
+                <i class="bi bi-boxes text-primary"></i>
+                <span>Material Stock</span>
+                @if(($lowStockCount ?? 0) > 0)
+                    <span class="badge bg-danger rounded-pill">{{ $lowStockCount }}</span>
+                @endif
+            </a>
             <a href="{{ route('adminreport') }}" class="btn btn-light border rounded-3 px-3 py-2 text-dark d-inline-flex align-items-center gap-2 shadow-sm">
                 <i class="bi bi-bar-chart-line"></i>
                 <span>Reports</span>
@@ -128,7 +135,7 @@
             </div>
 
             {{-- 5. Customer Base --}}
-            <div class="col-xl-4 col-lg-4 col-md-6">
+            <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="modern-card card-customer" style="animation-delay: 0.25s;">
                     <div class="icon-box">
                         <i class="bi bi-people-fill"></i>
@@ -146,7 +153,7 @@
             </div>
 
             {{-- 6. Today's Estimates --}}
-            <div class="col-xl-4 col-lg-4 col-md-6">
+            <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="modern-card card-today" style="animation-delay: 0.3s;">
                     <div class="icon-box">
                         <i class="bi bi-calendar-event-fill"></i>
@@ -164,7 +171,7 @@
             </div>
 
             {{-- 7. Monthly Inquiries --}}
-            <div class="col-xl-4 col-lg-4 col-md-6">
+            <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="modern-card card-month" style="animation-delay: 0.35s;">
                     <div class="icon-box">
                         <i class="bi bi-calendar3"></i>
@@ -179,6 +186,30 @@
                     </div>
                     <div class="card-accent-bar"></div>
                 </div>
+            </div>
+
+            {{-- 8. Warehouse Material Stock --}}
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <a href="{{ route('reception.stock') }}" class="text-decoration-none">
+                    <div class="modern-card card-estimate" style="animation-delay: 0.4s;">
+                        <div class="icon-box">
+                            <i class="bi bi-boxes"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <h6 class="text-muted mb-0 fw-semibold">Material Stock</h6>
+                                @if(($lowStockCount ?? 0) > 0)
+                                    <span class="modern-badge bg-danger-subtle text-danger border border-danger-subtle">{{ $lowStockCount }} Low/Out</span>
+                                @else
+                                    <span class="modern-badge bg-success-subtle text-success border border-success-subtle">Warehouse</span>
+                                @endif
+                            </div>
+                            <h2 class="fw-bold mb-1 display-6 counter-val text-dark" data-target="{{ $totalStockItems ?? 0 }}">{{ $totalStockItems ?? 0 }}</h2>
+                            <small class="text-muted">Stocked materials &amp; alerts</small>
+                        </div>
+                        <div class="card-accent-bar"></div>
+                    </div>
+                </a>
             </div>
         </div>
     </div>

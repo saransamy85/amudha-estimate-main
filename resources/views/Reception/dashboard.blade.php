@@ -58,6 +58,14 @@ else{
                 <span class="fw-medium">Record Return</span>
             </a>
 
+            <a href="{{ route('reception.stock') }}" class="btn btn-light border rounded-3 px-3 py-2 text-dark d-inline-flex align-items-center gap-2 shadow-sm">
+                <i class="bi bi-boxes text-primary"></i>
+                <span>Material Stock</span>
+                @if(($lowStockCount ?? 0) > 0)
+                    <span class="badge bg-danger rounded-pill">{{ $lowStockCount }}</span>
+                @endif
+            </a>
+
             <a href="{{ route('receptionsites') }}" class="btn btn-light border rounded-3 px-3 py-2 text-dark d-inline-flex align-items-center gap-2 shadow-sm">
                 <i class="bi bi-geo-alt-fill text-danger"></i>
                 <span>Sites</span>
@@ -196,10 +204,26 @@ else{
         <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
             <div class="card-body p-3">
                 <div class="row g-2 text-center">
-                    {{-- 1. Material Out --}}
-                    <div class="col-6 col-md-4 col-lg-2-4">
-                        <a href="{{ route('receptionmaterialitems') }}" class="quick-launch-tile text-decoration-none d-block p-3 rounded-3 h-100">
+                    {{-- 1. Material Stock --}}
+                    <div class="col-6 col-md-4 col-xl-2">
+                        <a href="{{ route('reception.stock') }}" class="quick-launch-tile text-decoration-none d-block p-3 rounded-3 h-100">
                             <div class="quick-icon-box bg-primary-subtle text-primary mx-auto mb-2">
+                                <i class="bi bi-boxes fs-4"></i>
+                            </div>
+                            <h6 class="fw-bold text-dark mb-0 fs-6">Material Stock</h6>
+                            <span class="text-muted small">
+                                {{ $totalStockItems ?? 0 }} items
+                                @if(($lowStockCount ?? 0) > 0)
+                                    &bull; <span class="text-danger fw-semibold">{{ $lowStockCount }} low</span>
+                                @endif
+                            </span>
+                        </a>
+                    </div>
+
+                    {{-- 2. Material Out --}}
+                    <div class="col-6 col-md-4 col-xl-2">
+                        <a href="{{ route('receptionmaterialitems') }}" class="quick-launch-tile text-decoration-none d-block p-3 rounded-3 h-100">
+                            <div class="quick-icon-box bg-danger-subtle text-danger mx-auto mb-2">
                                 <i class="bi bi-box-arrow-right fs-4"></i>
                             </div>
                             <h6 class="fw-bold text-dark mb-0 fs-6">Material Out</h6>
@@ -207,8 +231,8 @@ else{
                         </a>
                     </div>
 
-                    {{-- 2. Record Return --}}
-                    <div class="col-6 col-md-4 col-lg-2-4">
+                    {{-- 3. Record Return --}}
+                    <div class="col-6 col-md-4 col-xl-2">
                         <a href="{{ route('materialreturn') }}" class="quick-launch-tile text-decoration-none d-block p-3 rounded-3 h-100">
                             <div class="quick-icon-box bg-warning-subtle text-warning-emphasis mx-auto mb-2">
                                 <i class="bi bi-arrow-return-left fs-4"></i>
@@ -218,8 +242,8 @@ else{
                         </a>
                     </div>
 
-                    {{-- 3. Return History --}}
-                    <div class="col-6 col-md-4 col-lg-2-4">
+                    {{-- 4. Return History --}}
+                    <div class="col-6 col-md-4 col-xl-2">
                         <a href="{{ route('materialreturn.history') }}" class="quick-launch-tile text-decoration-none d-block p-3 rounded-3 h-100">
                             <div class="quick-icon-box bg-success-subtle text-success mx-auto mb-2">
                                 <i class="bi bi-box-arrow-in-left fs-4"></i>
@@ -229,8 +253,8 @@ else{
                         </a>
                     </div>
 
-                    {{-- 4. Active Sites --}}
-                    <div class="col-6 col-md-4 col-lg-2-4">
+                    {{-- 5. Active Sites --}}
+                    <div class="col-6 col-md-4 col-xl-2">
                         <a href="{{ route('receptionsites') }}" class="quick-launch-tile text-decoration-none d-block p-3 rounded-3 h-100">
                             <div class="quick-icon-box bg-info-subtle text-info mx-auto mb-2">
                                 <i class="bi bi-building fs-4"></i>
@@ -240,8 +264,8 @@ else{
                         </a>
                     </div>
 
-                    {{-- 5. Reports --}}
-                    <div class="col-12 col-md-4 col-lg-2-4">
+                    {{-- 6. Reports --}}
+                    <div class="col-6 col-md-4 col-xl-2">
                         <a href="{{ route('reception.reports') }}" class="quick-launch-tile text-decoration-none d-block p-3 rounded-3 h-100">
                             <div class="quick-icon-box bg-secondary-subtle text-secondary mx-auto mb-2">
                                 <i class="bi bi-bar-chart-line-fill fs-4"></i>

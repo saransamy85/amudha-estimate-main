@@ -7,6 +7,8 @@ use App\Models\customers;
 use App\Models\MaterialDispatchItem;
 use App\Models\MaterialReturn;
 use App\Models\MaterialReturnItem;
+use App\Models\MaterialStock;
+use App\Models\MaterialStockMovement;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -136,6 +138,38 @@ class MaterialReturnController extends Controller
                             'return_quantity' => $qty,
                             'description' => $dispatchItem->description
                         ]);
+
+                        // Restock warehouse inventory if linked to a MaterialStock item (or matching name+unit)
+                        $stock = null;
+                        if (!empty($dispatchItem->material_stock_id)) {
+                            $stock = MaterialStock::where('id', $dispatchItem->material_stock_id)->lockForUpdate()->first();
+                        } else {
+                            $stock = MaterialStock::whereRaw('LOWER(TRIM(item_name)) = ?', [mb_strtolower(trim($dispatchItem->item))])
+                                ->whereRaw('LOWER(TRIM(unit)) = ?', [mb_strtolower(trim($dispatchItem->unit))])
+                                ->lockForUpdate()
+                                ->first();
+                        }
+
+                        if ($stock) {
+                            $previousStock = (float) $stock->current_stock;
+                            $newStock = $previousStock + $qty;
+                            $stock->current_stock = $newStock;
+                            $stock->save();
+
+                            MaterialStockMovement::create([
+                                'material_stock_id' => $stock->id,
+                                'movement_type' => 'return',
+                                'quantity' => $qty,
+                                'previous_stock' => $previousStock,
+                                'new_stock' => $newStock,
+                                'reference_type' => 'return',
+                                'reference_id' => $return->id,
+                                'customer_id' => $return->customer_id,
+                                'remarks' => 'Returned from site via ' . $return->return_no,
+                                'movement_date' => $return->return_date,
+                                'user_name' => Auth::user()->name ?? session('username') ?? 'Receptionist',
+                            ]);
+                        }
 
                         $hasItems = true;
                     }

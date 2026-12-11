@@ -60,6 +60,11 @@ $layout = 'layouts.adminbase';
                 <span>Dashboard</span>
             </a>
 
+            <a href="{{ route('reception.stock') }}" class="btn btn-light border rounded-3 px-3 py-2 text-dark d-inline-flex align-items-center gap-2 shadow-sm">
+                <i class="bi bi-boxes text-primary"></i>
+                <span>Material Stock</span>
+            </a>
+
             <a href="{{ route('materialreturn') }}" class="btn btn-light border rounded-3 px-3 py-2 text-dark d-inline-flex align-items-center gap-2 shadow-sm">
                 <i class="bi bi-arrow-return-left text-warning"></i>
                 <span>Record Return</span>
@@ -283,13 +288,28 @@ $layout = 'layouts.adminbase';
                                 <tr>
                                     <td class="ps-3 text-center fw-bold text-muted row-index">1</td>
                                     <td>
-                                        <input type="text" name="item[]" class="form-control" placeholder="e.g. MS Pipes 2x2, Cement 43 Grade, Primer" required>
+                                        @if(isset($stockItems) && $stockItems->count() > 0)
+                                        <select name="material_stock_id[]" class="form-select form-select-sm mb-1 stock-item-select">
+                                            <option value="">-- Custom / Unlisted Item (No stock deduction) --</option>
+                                            @foreach($stockItems as $stk)
+                                            <option value="{{ $stk->id }}"
+                                                data-name="{{ $stk->item_name }}"
+                                                data-unit="{{ $stk->unit }}"
+                                                data-stock="{{ $stk->current_stock }}"
+                                                {{ $stk->current_stock <= 0 ? 'disabled' : '' }}>
+                                                {{ $stk->item_name }} (Avail: {{ number_format($stk->current_stock, 2) }} {{ $stk->unit }}){{ $stk->current_stock <= 0 ? ' - Out of Stock' : '' }}
+                                            </option>
+                                            @endforeach
+                                        </select>
+                                        @endif
+                                        <input type="text" name="item[]" class="form-control item-name-input" placeholder="e.g. MS Pipes 2x2, Cement 43 Grade, Primer" required>
+                                        <small class="stock-avail-hint d-none mt-1"></small>
                                     </td>
                                     <td>
-                                        <input type="number" name="quantity[]" class="form-control text-end fw-semibold" step="0.01" min="0.01" placeholder="0.00" required>
+                                        <input type="number" name="quantity[]" class="form-control text-end fw-semibold qty-input" step="0.01" min="0.01" placeholder="0.00" required>
                                     </td>
                                     <td>
-                                        <select name="unit[]" class="form-select" required>
+                                        <select name="unit[]" class="form-select unit-select" required>
                                             <option value="Nos" selected>Nos</option>
                                             <option value="Kg">Kg</option>
                                             <option value="Sq.ft">Sq.ft</option>
@@ -522,19 +542,95 @@ $layout = 'layouts.adminbase';
             }
         }
 
+        const stockItemsData = @json($stockItems ?? []);
+
+        function buildStockSelectHtml() {
+            if (!stockItemsData || stockItemsData.length === 0) return '';
+            let opts = '<option value="">-- Custom / Unlisted Item (No stock deduction) --</option>';
+            stockItemsData.forEach(stk => {
+                const avail = parseFloat(stk.current_stock || 0);
+                const disabled = avail <= 0 ? 'disabled' : '';
+                const suffix = avail <= 0 ? ' - Out of Stock' : '';
+                const safeName = String(stk.item_name).replace(/"/g, '&quot;');
+                const safeUnit = String(stk.unit).replace(/"/g, '&quot;');
+                opts += `<option value="${stk.id}" data-name="${safeName}" data-unit="${safeUnit}" data-stock="${avail}" ${disabled}>${safeName} (Avail: ${avail.toFixed(2)} ${safeUnit})${suffix}</option>`;
+            });
+            return `<select name="material_stock_id[]" class="form-select form-select-sm mb-1 stock-item-select">${opts}</select>`;
+        }
+
+        function bindRowStockEvents(row) {
+            const stockSelect = row.querySelector('.stock-item-select');
+            const nameInput = row.querySelector('.item-name-input');
+            const unitSelect = row.querySelector('.unit-select');
+            const qtyInput = row.querySelector('.qty-input');
+            const hint = row.querySelector('.stock-avail-hint');
+
+            if (!stockSelect) return;
+
+            function validateQtyAgainstStock() {
+                const opt = stockSelect.options[stockSelect.selectedIndex];
+                if (!opt || !opt.value) {
+                    if (hint) {
+                        hint.classList.add('d-none');
+                        hint.innerText = '';
+                    }
+                    if (qtyInput) qtyInput.removeAttribute('max');
+                    return;
+                }
+                const avail = parseFloat(opt.getAttribute('data-stock') || '0');
+                const unit = opt.getAttribute('data-unit') || '';
+                const requested = parseFloat((qtyInput && qtyInput.value) ? qtyInput.value : '0');
+
+                if (qtyInput) qtyInput.setAttribute('max', avail);
+
+                if (hint) {
+                    hint.classList.remove('d-none');
+                    if (requested > avail) {
+                        hint.className = 'stock-avail-hint d-block mt-1 text-danger fw-semibold';
+                        hint.innerText = `Exceeds available warehouse stock (${avail.toFixed(2)} ${unit})`;
+                    } else {
+                        hint.className = 'stock-avail-hint d-block mt-1 text-success';
+                        hint.innerText = `Warehouse stock: ${avail.toFixed(2)} ${unit} (auto-deducts on dispatch)`;
+                    }
+                }
+            }
+
+            stockSelect.addEventListener('change', function () {
+                const opt = this.options[this.selectedIndex];
+                if (opt && opt.value) {
+                    if (nameInput) nameInput.value = opt.getAttribute('data-name') || '';
+                    const unit = opt.getAttribute('data-unit');
+                    if (unitSelect && unit) {
+                        Array.from(unitSelect.options).forEach(o => {
+                            if (o.value.toLowerCase() === unit.toLowerCase()) {
+                                unitSelect.value = o.value;
+                            }
+                        });
+                    }
+                }
+                validateQtyAgainstStock();
+            });
+
+            if (qtyInput) {
+                qtyInput.addEventListener('input', validateQtyAgainstStock);
+            }
+        }
+
         function createNewRow() {
             const rowCount = tableBody.querySelectorAll('tr').length + 1;
             const tr = document.createElement('tr');
             tr.innerHTML = `
                 <td class="ps-3 text-center fw-bold text-muted row-index">${rowCount}</td>
                 <td>
-                    <input type="text" name="item[]" class="form-control" placeholder="e.g. Material Name / Specification" required>
+                    ${buildStockSelectHtml()}
+                    <input type="text" name="item[]" class="form-control item-name-input" placeholder="e.g. Material Name / Specification" required>
+                    <small class="stock-avail-hint d-none mt-1"></small>
                 </td>
                 <td>
-                    <input type="number" name="quantity[]" class="form-control text-end fw-semibold" step="0.01" min="0.01" placeholder="0.00" required>
+                    <input type="number" name="quantity[]" class="form-control text-end fw-semibold qty-input" step="0.01" min="0.01" placeholder="0.00" required>
                 </td>
                 <td>
-                    <select name="unit[]" class="form-select" required>
+                    <select name="unit[]" class="form-select unit-select" required>
                         <option value="Nos" selected>Nos</option>
                         <option value="Kg">Kg</option>
                         <option value="Sq.ft">Sq.ft</option>
@@ -559,12 +655,15 @@ $layout = 'layouts.adminbase';
             `;
 
             tableBody.appendChild(tr);
+            bindRowStockEvents(tr);
             updateRowIndexes();
 
             // Focus on newly created item input
             const newInput = tr.querySelector('input[name="item[]"]');
             if (newInput) newInput.focus();
         }
+
+        tableBody.querySelectorAll('tr').forEach(bindRowStockEvents);
 
         if (addRowBtn) addRowBtn.addEventListener('click', createNewRow);
         if (addRowBottomBtn) addRowBottomBtn.addEventListener('click', createNewRow);

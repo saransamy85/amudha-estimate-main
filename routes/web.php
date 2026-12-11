@@ -8,6 +8,7 @@ use App\Http\Controllers\Purchase\VendorController;
 use App\Http\Controllers\Reception\dashboardcontroller;
 use App\Http\Controllers\Reception\MaterialItemController;
 use App\Http\Controllers\Reception\MaterialReturnController;
+use App\Http\Controllers\Reception\MaterialStockController;
 use App\Http\Controllers\Reception\ReceptionReportController;
 use App\Http\Controllers\admincontroller;
 use App\Http\Controllers\customercontroller;
@@ -100,6 +101,13 @@ Route::get('/reception-materialitems', [MaterialItemController::class, 'index'])
 Route::post('/addmaterialitems', [MaterialItemController::class, 'store'])->name('addmaterialitems');
 Route::get('/site-timeline/{id}', [dashboardcontroller::class, 'siteTimeline'])->name('sitetimeline');
 Route::get('/reception/reports', [ReceptionReportController::class, 'dashboard'])->name('reception.reports');
+/* stock */
+Route::get('/reception-material-stock', [MaterialStockController::class, 'index'])->name('reception.stock');
+Route::post('/reception-material-stock/store', [MaterialStockController::class, 'store'])->name('reception.stock.store');
+Route::post('/reception-material-stock/{id}/adjust', [MaterialStockController::class, 'adjust'])->name('reception.stock.adjust');
+Route::put('/reception-material-stock/{id}', [MaterialStockController::class, 'update'])->name('reception.stock.update');
+Route::delete('/reception-material-stock/{id}', [MaterialStockController::class, 'destroy'])->name('reception.stock.destroy');
+Route::get('/reception-material-stock/{id}/history', [MaterialStockController::class, 'history'])->name('reception.stock.history');
 /* return */
 Route::get('/material-return', [MaterialReturnController::class, 'index'])->name('materialreturn');
 

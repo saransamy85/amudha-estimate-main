@@ -11,11 +11,20 @@ class MaterialDispatchItem extends Model
 
     protected $fillable = [
         'dispatch_id',
+        'material_stock_id',
         'item',
         'quantity',
         'unit',
         'description',
     ];
+
+    public function stock()
+    {
+        return $this->belongsTo(
+            MaterialStock::class,
+            'material_stock_id'
+        );
+    }
 
     /*
      * |--------------------------------------------------------------------------
