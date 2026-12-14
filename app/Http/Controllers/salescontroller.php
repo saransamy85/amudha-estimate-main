@@ -7,6 +7,7 @@ use App\Models\estimate;
 use App\Models\estimateitems;
 use App\Models\leadfeedback;
 use App\Models\leads;
+use App\Models\MaterialStock;
 use App\Models\User;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
@@ -83,6 +84,15 @@ class salescontroller extends Controller
 
         $totalPipelineValue = estimate::whereYear('created_at', now()->year)->sum('net_total') ?? 0;
 
+        $totalStockItems = MaterialStock::count();
+        $lowStockCount = MaterialStock::where(function ($q) {
+            $q->where('current_stock', '<=', 0)
+                ->orWhere(function ($q2) {
+                    $q2->where('min_stock_level', '>', 0)
+                        ->whereColumn('current_stock', '<=', 'min_stock_level');
+                });
+        })->count();
+
         return view('sales.salesdashboard', compact(
             'estimates',
             'todayCount',
@@ -95,7 +105,9 @@ class salescontroller extends Controller
             'totalEstimates',
             'convertedEstimates',
             'totalPipelineValue',
-            'statusFilter'
+            'statusFilter',
+            'totalStockItems',
+            'lowStockCount'
         ));
     }
 

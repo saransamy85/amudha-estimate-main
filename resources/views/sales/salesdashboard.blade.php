@@ -20,6 +20,13 @@
         </div>
 
         <div class="d-flex align-items-center gap-2 flex-wrap">
+            <a href="{{ route('reception.stock') }}" class="btn btn-light border rounded-3 px-3 py-2 text-dark d-inline-flex align-items-center gap-2 shadow-sm">
+                <i class="bi bi-boxes text-primary"></i>
+                <span>Material Stock ({{ $totalStockItems ?? 0 }})</span>
+                @if(($lowStockCount ?? 0) > 0)
+                    <span class="badge bg-danger rounded-pill">{{ $lowStockCount }}</span>
+                @endif
+            </a>
             <a href="{{ route('leaddash') }}" class="btn btn-light border rounded-3 px-3 py-2 text-dark d-inline-flex align-items-center gap-2 shadow-sm">
                 <i class="bi bi-bullseye text-info"></i>
                 <span>Leads ({{ $lc ?? 0 }})</span>

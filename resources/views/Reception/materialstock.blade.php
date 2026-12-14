@@ -30,10 +30,18 @@ else{
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
             <nav aria-label="breadcrumb" class="mb-1">
+                @php
+                    $dashboardRoute = Auth::user()->Role == 'Admin'
+                        ? route('dashboard1')
+                        : (Auth::user()->Role == 'Sales' ? route('salesdashboard') : route('receptiondashboard'));
+                    $moduleLabel = Auth::user()->Role == 'Admin'
+                        ? 'Admin'
+                        : (Auth::user()->Role == 'Sales' ? 'Sales' : 'Reception');
+                @endphp
                 <ol class="breadcrumb mb-0 small">
                     <li class="breadcrumb-item">
-                        <a href="{{ Auth::user()->Role == 'Admin' ? route('dashboard1') : route('receptiondashboard') }}" class="text-decoration-none text-muted">
-                            <i class="bi bi-speedometer2 me-1"></i>{{ Auth::user()->Role == 'Admin' ? 'Admin' : 'Reception' }}
+                        <a href="{{ $dashboardRoute }}" class="text-decoration-none text-muted">
+                            <i class="bi bi-speedometer2 me-1"></i>{{ $moduleLabel }}
                         </a>
                     </li>
                     <li class="breadcrumb-item active text-primary fw-semibold" aria-current="page">
@@ -67,6 +75,7 @@ else{
             </button>
             @endif
 
+            @if(Auth::user()->Role !== 'Sales')
             <a href="{{ route('receptionmaterialitems') }}" class="btn btn-light border rounded-3 px-3 py-2 text-dark d-inline-flex align-items-center gap-2 shadow-sm">
                 <i class="bi bi-box-arrow-right text-danger"></i>
                 <span>Materials-Out</span>
@@ -76,8 +85,9 @@ else{
                 <i class="bi bi-arrow-return-left text-warning"></i>
                 <span>Returns</span>
             </a>
+            @endif
 
-            <a href="{{ Auth::user()->Role == 'Admin' ? route('dashboard1') : route('receptiondashboard') }}" class="btn btn-light border rounded-3 px-3 py-2 text-dark d-inline-flex align-items-center gap-2 shadow-sm">
+            <a href="{{ $dashboardRoute }}" class="btn btn-light border rounded-3 px-3 py-2 text-dark d-inline-flex align-items-center gap-2 shadow-sm">
                 <i class="bi bi-speedometer2 text-secondary"></i>
                 <span>Dashboard</span>
             </a>

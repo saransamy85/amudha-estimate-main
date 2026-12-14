@@ -56,6 +56,13 @@
             <span class="menu-text">Greetings</span>
         </a>
 
+        <a href="{{ route('reception.stock') }}" class="menu-item {{ request()->routeIs('reception.stock*') ? 'active' : '' }}" title="Material Stock">
+            <div class="menu-icon-box text-primary">
+                <i class="bi bi-boxes"></i>
+            </div>
+            <span class="menu-text">Material Stock</span>
+        </a>
+
         <div class="sidebar-section-title">System</div>
 
         <a href="{{ route('logout') }}" class="menu-item text-danger" title="Logout">
